@@ -1,0 +1,24 @@
+{
+  "family": "The Mwangi Family",
+  "greeting": "Dear Friends, Family, and Everyone We Met at Cousin Njeri's Wedding,",
+  "opener": "Well, here we are again! Another year has flown by faster than a matatu on Thika Road, and what a year it has been for the Mwangi household! We are SO blessed, and frankly a little exhausted from all the blessings. Grab a cup of chai (or something stronger, we won't tell!) and settle in.",
+  "sections": [
+    {"heading": "Wanjiru: Officially a Marathoner (Half)", "body": "Wanjiru ran the Nairobi Half Marathon in a time she has asked us not to share, which we will respect. What we WILL share is that she finished ahead of a man dressed as a giraffe, and she has mentioned it at every meal since. Her medal now hangs in the kitchen, the living room and, on one occasion, the car."},
+    {"heading": "Kamau's Promotion (We're Not Bragging, But)", "body": "Kamau was promoted to Senior Regional Coordinator of Strategic Coordination. None of us fully understands what this means, including, we suspect, Kamau. It comes with a parking space, which he has photographed from four angles and shared in the family WhatsApp group."},
+    {"heading": "Little Wanjiku, Age 9 (Going on 40)", "body": "Wanjiku came top of her class in mathematics, spelling AND 'being helpful', a category we believe the teacher invented just for her. She has started a small business selling bracelets to her classmates at a 300% markup. We are proud. We are also slightly concerned."},
+    {"heading": "The Kitchen (Finally!)", "body": "After eleven months, two contractors and one contractor who simply stopped answering his phone, the kitchen is DONE. Granite countertops, since you asked. You didn't ask, but you were going to."}
+  ],
+  "numbers": [
+    {"figure": "1", "label": "giraffe beaten in a half marathon"},
+    {"figure": "11", "label": "months the kitchen took (it was meant to take 3)"},
+    {"figure": "214", "label": "photos of Kamau's parking space"},
+    {"figure": "300%", "label": "Wanjiku's markup on bracelets"},
+    {"figure": "0", "label": "times the gutters were cleaned (see P.S.)"}
+  ],
+  "pet_name": "Biscuit",
+  "pet_text": "Woof! It's me, Biscuit! This year I ate one sock, two shoes and the corner of Kamau's promotion letter. I have been a very good boy. Please send treats to the usual address.",
+  "ahead": "In 2027 we hope to visit Diani, finish the guest bathroom and finally learn the names of our neighbours' children. We wish you and yours a year as blessed as ours (it will be hard, but we believe in you!).",
+  "ps": "P.S. Kamau says he WILL clean the gutters before the long rains. He said that last year too. Pray for us.",
+  "sign_off": "With love and only a little bit of bragging,",
+  "signature": "Wanjiru, Kamau, Wanjiku & Biscuit"
+}
