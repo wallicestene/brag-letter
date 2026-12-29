@@ -162,7 +162,7 @@ class Agent:
         self._reply(mid, addr, f"Season's Greetings from {L.family}!", [
             f"Here it is: {_the(L.family)} Christmas Newsletter, ready for the family printer. It's attached as a PDF, with a picture of each page.",
             "Want another? Reply with more news (up to two letters a day).",
-            "I used your words only to write this letter. I don't keep them."], atts)
+            "I used your words only to write this letter."], atts)
         self.log(event="letter", mid=mid, cost=usage.get("cost"), pages=len(pngs))
         return "letter sent"
 

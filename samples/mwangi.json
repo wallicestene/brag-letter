@@ -10,10 +10,10 @@
   ],
   "numbers": [
     {"figure": "1", "label": "giraffe beaten in a half marathon"},
-    {"figure": "11", "label": "months the kitchen took (it was meant to take 3)"},
+    {"figure": "11", "label": "months the kitchen took (meant: 3)"},
     {"figure": "214", "label": "photos of Kamau's parking space"},
     {"figure": "300%", "label": "Wanjiku's markup on bracelets"},
-    {"figure": "0", "label": "times the gutters were cleaned (see P.S.)"}
+    {"figure": "0", "label": "times the gutters were cleaned"}
   ],
   "pet_name": "Biscuit",
   "pet_text": "Woof! It's me, Biscuit! This year I ate one sock, two shoes and the corner of Kamau's promotion letter. I have been a very good boy. Please send treats to the usual address.",
