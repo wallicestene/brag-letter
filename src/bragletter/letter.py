@@ -19,7 +19,7 @@ FONTS = Path(__file__).parent / "fonts"
 
 LIMITS = {
     "family": 40, "greeting": 120, "opener": 600, "heading": 60, "body": 700,
-    "figure": 12, "label": 90, "pet_name": 30, "pet_text": 360, "ahead": 450,
+    "figure": 12, "label": 64, "pet_name": 30, "pet_text": 360, "ahead": 450,
     "ps": 240, "sign_off": 80, "signature": 90, "caption": 60,
 }
 MAX_SECTIONS, MIN_SECTIONS = 5, 2
@@ -184,13 +184,13 @@ h2 { font-family: "Candy", cursive; font-weight: normal; font-size: 1.55em; marg
 .s0 h2 { color: #e3001b; } .s1 h2 { color: #0a8a2a; } .s2 h2 { color: #1a6bff; } .s3 h2 { color: #b31aff; } .s4 h2 { color: #ff6a00; }
 .sec p { margin: 0; text-align: justify; }
 .sec.boxed { border: 0.8mm dashed #e3001b; background: #fff4f6; padding: 0.3em 0.6em 0.5em; margin-top: 0.5em; transform: rotate(-0.8deg); }
-.burst { position: relative; width: 100%; padding: 26% 15% 24%; margin-top: 2mm; }
+.burst { position: relative; width: 100%; padding: 31% 22% 30%; margin-top: 2mm; }
 .burst-bg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(4px 5px 0 #1a1a1a); }
 .burst-in { position: relative; text-align: center; transform: rotate(-4deg); font-size: 0.86em; }
 .burst-title { font-family: "Swanky", cursive; color: #e3001b; font-size: 1.15em; line-height: 1; margin-bottom: 0.25em; }
 .num { margin: 0.12em 0; line-height: 1.05; }
 .num b { font-family: "Bungee Shade", cursive; font-weight: normal; color: #0a8a2a; font-size: 1.5em; display: block; }
-.num span { font-size: 0.74em; }
+.num span { font-size: 0.72em; display: block; }
 .sticker { position: absolute; z-index: 2; font-family: "Bungee Shade", cursive; color: #e3001b; background: #ffe600; border: 0.8mm solid #1a1a1a; border-radius: 50%; padding: 0.7em 0.5em; transform: rotate(14deg); box-shadow: 3px 3px 0 #1a1a1a; font-size: 0.95em; text-align: center; line-height: 1; }
 .polaroids { position: relative; height: 70mm; margin-top: 4mm; }
 .polaroid { position: absolute; width: 44mm; background: #fff; padding: 2.5mm 2.5mm 7mm; border: 0.3mm solid #ccc; box-shadow: 3px 4px 0 rgba(0,0,0,.35); }

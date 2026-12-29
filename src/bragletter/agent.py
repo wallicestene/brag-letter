@@ -160,7 +160,7 @@ class Agent:
         name = _filename(L.family)
         atts = [_att(f"{name}.pdf", pdf, "application/pdf")] + [_att(f"{name} - page {i}.png", p, "image/png") for i, p in enumerate(pngs[:2], 1)]
         self._reply(mid, addr, f"Season's Greetings from {L.family}!", [
-            f"Here it is: the {L.family} Christmas Newsletter, ready for the family printer. It's attached as a PDF, with a picture of each page.",
+            f"Here it is: {_the(L.family)} Christmas Newsletter, ready for the family printer. It's attached as a PDF, with a picture of each page.",
             "Want another? Reply with more news (up to two letters a day).",
             "I used your words only to write this letter. I don't keep them."], atts)
         self.log(event="letter", mid=mid, cost=usage.get("cost"), pages=len(pngs))
@@ -284,6 +284,11 @@ class Agent:
         self.st.mark_sent(did)
         self._reply(mid, sender.address, "Sent!", [f"Draft {did} is on its way to {ok} people. Merry Christmas!"], [])
         return f"owner: sent to {ok}"
+
+
+def _the(family: str) -> str:
+    """'the Wanjiru Family', whether or not the model wrote 'The Wanjiru Family'."""
+    return "the " + (family[4:] if family.lower().startswith("the ") else family)
 
 
 def shrink(data: bytes, px: int = 1100) -> bytes:

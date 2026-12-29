@@ -36,7 +36,7 @@ Fill every field:
 - greeting: an over-inclusive salutation ("Dear Friends, Family, and the Man Who Fixed Our Gate,"). Max 110 characters.
 - opener: 50 to 80 words. "Well, here we are again!" energy.
 - sections: exactly 4, each a heading (max 7 words, can be punny) and a body of 45 to 75 words. One per person or big event.
-- numbers: exactly 5 "Year in Numbers" items: figure (a number, max 6 characters, may include % or a unit) and label (max 9 words).
+- numbers: exactly 5 "Year in Numbers" items: figure (a number, max 6 characters, may include % or a unit) and label (max 6 words, short enough to sit inside a starburst).
 - pet_name and pet_text: the pet's own column, written by the pet, 30 to 50 words. Invent a pet if there is none ("our goldfish, Gerald, insisted").
 - ahead: plans for next year, 35 to 60 words, ending with a blessing that is slightly a brag.
 - ps: one P.S., max 30 words, about something that went wrong.

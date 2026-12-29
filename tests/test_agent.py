@@ -223,3 +223,9 @@ def test_owner_replies_say_where_files_are_kept(tmp_path):
     a.run_once()
     body = inbox.replies[0]["html"]
     assert "shelf on its Sprite" in body and "Box" not in body.replace("The Brag Letter", "")
+
+
+def test_family_name_reads_naturally():
+    assert ag._the("The Wanjiru Family") == "the Wanjiru Family"
+    assert ag._the("Wanjiru Family") == "the Wanjiru Family"
+    assert ag._the("Theodore's Family") == "the Theodore's Family"
