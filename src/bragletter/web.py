@@ -169,9 +169,9 @@ def page(letters: int, people: int) -> str:
 
 <h2>Your own brag letter, all year round</h2>
 <div class="owner"><div class="txt">
-<p>It's a personal agent too. All year, its owner emails it news as it happens, with photos. It files the photos in Box and keeps every brag. In December, one word turns the year into the letter.</p>
-<ul class="cmds"><li><code>anything at all</code> keeps a brag, and files the photos in Box</li>
-<li><code>letter</code> writes this year's newsletter, with three photos, saves it in Box, and sends a preview</li>
+<p>It's a personal agent too. All year, its owner emails it news as it happens, with photos. It keeps every brag and every photo on its own Sprite. In December, one word turns the year into the letter.</p>
+<ul class="cmds"><li><code>anything at all</code> keeps a brag, and files the photos</li>
+<li><code>letter</code> writes this year's newsletter, with three photos, files it, and sends a preview</li>
 <li><code>send</code> mails it to everyone on the family list, once</li>
 <li><code>notes</code> and <code>clear</code> list the year's brags and start a new year</li></ul></div>
 <div class="tree"><div><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3h8l2 3h14v13H1z" fill="#ffc400" stroke="#1a1a1a" stroke-width="1.6"/></svg> Brag Letter/</div><div>&nbsp;&nbsp;&#9500;&#9472; <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3h8l2 3h14v13H1z" fill="#ffc400" stroke="#1a1a1a" stroke-width="1.6"/></svg> Photos/</div><div>&nbsp;&nbsp;&#9474;&nbsp;&nbsp;&nbsp;&#9492;&#9472; <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M6 1h10l5 5v13H6z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/><path d="M9 10h9M9 14h9" stroke="#e3001b" stroke-width="1.6"/></svg> giraffe-race.jpg</div><div>&nbsp;&nbsp;&#9492;&#9472; <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3h8l2 3h14v13H1z" fill="#ffc400" stroke="#1a1a1a" stroke-width="1.6"/></svg> Letters/</div><div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9492;&#9472; <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M6 1h10l5 5v13H6z" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/><path d="M9 10h9M9 14h9" stroke="#e3001b" stroke-width="1.6"/></svg> Mwangi Family 2026.pdf</div></div></div>
@@ -184,9 +184,9 @@ def page(letters: int, people: int) -> str:
 <li>Your letter goes back only to the address you wrote from, and only when your email provider vouches for that address (DMARC).</li>
 <li>Your words are used to write your letter, then forgotten. Only a scrambled tally of your address is kept, for the daily limit.</li>
 <li>Two letters per address per day, and a daily budget, so nobody can run up a bill.</li>
-<li>Attachments from strangers are never opened. Only the owner's photos go into Box.</li>
+<li>Attachments from strangers are never opened. Only the owner's photos are kept.</li>
 <li>The model writes text into a fixed template, and every word is escaped. The PDF is made by headless Chrome on the Sprite with no network at all.</li>
-<li>The AgentMail, Box and OpenRouter keys live in Fly.io Sprites connectors. The Sprite never sees them.</li>
+<li>The AgentMail and OpenRouter keys live in Fly.io Sprites connectors. The Sprite never sees them.</li>
 </ul>
 
 <div class="uc">{clipart.snowman("u1", 90, -6)}<span style="font-family:Swanky,cursive;font-size:22px;background:repeating-linear-gradient(45deg,#ffe600 0 14px,#1a1a1a 14px 28px);padding:10px 16px;border:3px solid #1a1a1a"><span style="background:#ffe600;padding:2px 10px">This page is always under construction</span></span>{clipart.candy_cane("u2", 80, 14)}</div>

@@ -62,3 +62,56 @@ class Box:
         body, mtype = net.multipart({"attributes": json.dumps({"name": cand, "parent": {"id": folder_id}})}, {"file": (cand, content, ctype)})
         out = json.loads(net.request("POST", f"{self.base}/upload/files/content", data=body, headers={"Content-Type": mtype}, timeout=120))
         return out["entries"][0]["id"]
+
+
+Box.photos_at = "your Box, under Brag Letter/Photos"
+Box.letters_at = "your Box, under Brag Letter/Letters"
+
+
+class Shelf:
+    """The same three folders on the Sprite's own disk, for when no Box connector is attached.
+
+    File ids are names inside one folder, so a lookup can never leave the shelf.
+    """
+
+    photos_at = "the agent's shelf on its Sprite"
+    letters_at = "the agent's shelf on its Sprite"
+
+    def __init__(self, root):
+        from pathlib import Path
+        self.root = Path(root)
+
+    def folders(self) -> dict[str, str]:
+        for sub in ("Photos", "Letters"):
+            (self.root / sub).mkdir(parents=True, exist_ok=True)
+        return {"root": "", "photos": "Photos", "letters": "Letters"}
+
+    def _path(self, folder: str, name: str):
+        if folder not in ("Photos", "Letters") or not name or "/" in name or "\\" in name or name.startswith("."):
+            raise ValueError("not on the shelf")
+        return self.root / folder / name
+
+    def photos(self, folder_id: str, limit: int = 3) -> list[dict]:
+        d = self.root / folder_id
+        if folder_id != "Photos" or not d.is_dir():
+            return []
+        imgs = [p for p in d.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_TYPES and p.stat().st_size <= 8_000_000]
+        imgs.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+        return [{"id": f"Photos/{p.name}", "name": p.name} for p in imgs[:limit]]
+
+    def download(self, file_id: str, max_bytes: int = 8_000_000) -> bytes:
+        folder, _, name = file_id.partition("/")
+        p = self._path(folder, name)
+        if p.stat().st_size > max_bytes:
+            raise ValueError("file too large")
+        return p.read_bytes()
+
+    def upload(self, folder_id: str, name: str, content: bytes, ctype: str) -> str:
+        self.folders()
+        stem, dot, ext = name.rpartition(".")
+        cand, n = name, 1
+        while self._path(folder_id, cand).exists():
+            n += 1
+            cand = f"{stem} ({n}).{ext}"
+        self._path(folder_id, cand).write_bytes(content)
+        return f"{folder_id}/{cand}"

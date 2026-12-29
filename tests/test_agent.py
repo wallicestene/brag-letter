@@ -190,3 +190,36 @@ def test_fields_are_clamped_and_required():
 ])
 def test_parse_from(raw, addr, name):
     assert mail.parse_from(raw) == (addr, name)
+
+
+def test_shelf_keeps_files_inside_itself(tmp_path):
+    from bragletter.box import Shelf
+    sh = Shelf(tmp_path / "shelf")
+    f = sh.folders()
+    a = sh.upload(f["photos"], "cat.jpg", b"\xff\xd8\xff one", "image/jpeg")
+    b = sh.upload(f["photos"], "cat.jpg", b"\xff\xd8\xff two", "image/jpeg")
+    assert (a, b) == ("Photos/cat.jpg", "Photos/cat (2).jpg")
+    assert sh.download(b) == b"\xff\xd8\xff two"
+    assert {p["name"] for p in sh.photos(f["photos"])} == {"cat.jpg", "cat (2).jpg"}
+    (tmp_path / "secret.key").write_bytes(b"k")
+    for bad in ("Photos/../../secret.key", "../secret.key", "Letters/", "Other/x.jpg", "Photos/.hidden"):
+        try:
+            sh.download(bad)
+        except (ValueError, FileNotFoundError):
+            continue
+        raise AssertionError(f"read outside the shelf: {bad}")
+    for bad in ("../x.jpg", "a/b.jpg", ".x.jpg"):
+        try:
+            sh.upload(f["photos"], bad, b"x", "image/jpeg")
+        except ValueError:
+            continue
+        raise AssertionError(f"wrote outside the shelf: {bad}")
+
+
+def test_owner_replies_say_where_files_are_kept(tmp_path):
+    from bragletter.box import Shelf
+    a, inbox, _, _ = make(tmp_path, [msg("owner@example.com", subject="help", text="")])
+    a.box = Shelf(tmp_path / "shelf")
+    a.run_once()
+    body = inbox.replies[0]["html"]
+    assert "shelf on its Sprite" in body and "Box" not in body.replace("The Brag Letter", "")

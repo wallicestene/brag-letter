@@ -179,8 +179,8 @@ class Agent:
         cmd = first.split()[0] if first else ""
         if cmd == "help" or (not subject and not text):
             self._reply(mid, sender.address, "How to brag", [
-                "Email me anything that happened this year, with photos if you like: I keep it as a brag and file the photos in Box.",
-                "letter: I write this year's newsletter from your brags and photos, save it in Box, and send you a preview.",
+                f"Email me anything that happened this year, with photos if you like: I keep it as a brag and file the photos in {self._photos_at()}.",
+                f"letter: I write this year's newsletter from your brags and photos, save it in {self._letters_at()}, and send you a preview.",
                 "send: I mail the latest letter to everyone on your family list.",
                 "notes: what I have so far. clear: start a new year."], [])
             return "owner: help"
@@ -201,10 +201,16 @@ class Agent:
         n = self.st.add_note(" ".join(f"{subject}. {text}".split())[:1500])
         lines = [f"Noted! That's brag number {n} for this year."]
         if saved:
-            lines.append(f"I filed {saved} photo(s) in your Box, under Brag Letter/Photos.")
+            lines.append(f"I filed {saved} photo(s) in {self._photos_at()}.")
         lines.append("Email \"letter\" whenever you want to see this year's newsletter.")
         self._reply(mid, sender.address, "Brag received!", lines, [])
         return "owner: note"
+
+    def _photos_at(self) -> str:
+        return getattr(self.box, "photos_at", "your files")
+
+    def _letters_at(self) -> str:
+        return getattr(self.box, "letters_at", "your files")
 
     def _save_photos(self, mid: str, msg: dict) -> int:
         if not self.box:
@@ -254,7 +260,7 @@ class Agent:
         atts = [_att(f"{name}.pdf", pdf, "application/pdf")] + [_att(f"{name} - page {i}.png", p, "image/png") for i, p in enumerate(pngs[:2], 1)]
         lines = [f"Here's draft {d} of this year's newsletter, from {len(notes)} brag(s) and {len(L.photos)} photo(s)."]
         if box_id:
-            lines.append("It's saved in your Box under Brag Letter/Letters.")
+            lines.append(f"It's saved in {self._letters_at()}.")
         lines.append(f"Reply \"send\" and I'll mail it to the {len(self.cfg.family_list)} people on your family list. Or email \"letter\" again for a fresh draft.")
         self._reply(mid, sender.address, "Your newsletter is ready!", lines, atts)
         return "owner: draft"
@@ -301,8 +307,8 @@ def main() -> None:
     inbox = mail.Inbox(net.gateway("agentmail"), cfg.inbox)
     try:
         bx = boxmod.Box(net.gateway("box"))
-    except RuntimeError:
-        bx = None
+    except RuntimeError:  # no Box connector: keep photos and letters on this Sprite's own disk
+        bx = boxmod.Shelf(DATA / "shelf")
     agent = Agent(cfg, inbox, st, bx)
     once = "--once" in sys.argv
     while True:
