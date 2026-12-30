@@ -55,7 +55,7 @@ your email ─▶ AgentMail inbox ─▶ agent (on the Sprite) ─▶ one model 
           reply in your thread ◀─ PDF + page pictures ◀─ offline Chrome ◀─ fixed template, every field escaped
 ```
 
-- **One Sprite, two services.** `agent` checks the inbox every 20 seconds; `web` serves the page.
+- **One Sprite, two services.** `agent` checks the inbox every 20 seconds; `web` serves the page. A Sprite pauses when idle and email doesn't wake it, so an automation wakes it for 20 seconds every minute.
 - **Two Sprites connectors, so no key is ever on the Sprite.**
   - AgentMail, with a key that can reach this one inbox and no other.
   - OpenRouter, with its own key and a $3 credit limit.
@@ -93,7 +93,7 @@ You need a Fly.io account with Sprites, an [AgentMail](https://agentmail.to) inb
    ORG=<your-fly-org> INBOX=you@agentmail.to OWNER=you@example.com \
    FAMILY="aunt@example.com cousin@example.com" ./deploy/deploy.sh
    ```
-   This creates the Sprite, installs Chrome, uploads the code, writes the private config, starts both services, sets the spend limit and locks the egress.
+   This creates the Sprite, installs Chrome, uploads the code, writes the private config, starts both services and the once-a-minute wake-up, sets the spend limit and locks the egress.
 3. To make the page public: `fly sprites config update brag-main --org <your-fly-org> --url-auth public`.
 
 On your own machine:

@@ -54,6 +54,14 @@ fly sprites services register -o "$ORG" "$SPRITE" web --port 8080 --cwd /home/sp
   --description "The public page (GET only)" --cmd "python3 -m bragletter.web --port 8080"
 for s in agent web; do fly sprites services restart -o "$ORG" "$SPRITE" "$s"; done
 
+say "Wake-up: a Sprite pauses when idle, and incoming email doesn't wake it"
+# Once a minute, wake the Sprite for 20 seconds so the mail loop gets a pass; sleep again only if this woke it.
+if fly sprites automations get -o "$ORG" "$SPRITE" wake >/dev/null 2>&1; then
+  fly sprites automations update -o "$ORG" "$SPRITE" wake --exec --after sleep_if_woken --timeout 1m -- sh -c 'sleep 20'
+else
+  fly sprites automations create -o "$ORG" "$SPRITE" wake --cron '* * * * *' --after sleep_if_woken --timeout 1m --exec -- sh -c 'sleep 20'
+fi
+
 say "Network: only AgentMail's attachment host (for the owner's photos); the gateway stays reachable"
 echo '{"rules":[{"domain":"cdn.agentmail.to","action":"allow","methods":["GET"],"paths":["/attachments/*"]},{"domain":"*","action":"deny"}]}' |
   fly sprites network-policy set -o "$ORG" "$SPRITE" --file - --yes
