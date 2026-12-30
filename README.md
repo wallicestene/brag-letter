@@ -9,6 +9,8 @@
 
 It's a personal agent that lives on a [Fly.io Sprite](https://fly.io/sprites/), built for Fly.io Hack-mas 2026. Its page: **https://brag-main-calyc.sprites.app**
 
+▶ **[Watch the 66-second film](https://youtu.be/0G_IauKUCrM)**: a real request, the real reply 17 seconds later, and the letter it wrote.
+
 ## Try it
 
 1. Email **bragletter@agentmail.to** three or four sentences about your year: who did what, a triumph, a disaster, the pet.
